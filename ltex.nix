@@ -32,6 +32,8 @@ in
     plugins = {
       lsp = {
         servers = {
+          # ltex-extra enables the legacy server; use only ltex-plus.
+          ltex.enable = lib.mkForce false;
           ltex_plus = {
             enable = true;
             package = cfg.ltexPackage;
@@ -53,7 +55,7 @@ in
       ltex-extra = {
         enable = true;
         settings = {
-          loadLangs = [ cfg.language ];
+          load_langs = [ cfg.language ];
         };
       };
     };

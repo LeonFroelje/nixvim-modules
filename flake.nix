@@ -51,7 +51,10 @@
           # Manual overrides for language-specific variants
           all = import ./all.nix;
           common = import ./common.nix;
-          codecompanion = import ./codecompanion.nix;
+          codecompanion = {
+            imports = [ ./codecompanion.nix ];
+            codecompanionConfig.enable = true;
+          };
         };
 
       # The helper function exported for your devShells

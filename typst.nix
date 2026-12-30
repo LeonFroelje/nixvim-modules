@@ -12,13 +12,13 @@ in
     enable = mkEnableOption "typst config";
   };
   config = lib.mkIf cfg.enable {
-    extraConfigLua = "
-      require('typst-preview').setup({ dependencies_bin = {['tinymist'] = \"${pkgs.tinymist}/bin/tinymist\" }})
-    ";
     plugins = {
       typst-preview = {
         enable = true;
         settings = {
+          dependencies_bin = {
+            tinymist = lib.getExe pkgs.tinymist;
+          };
         };
       };
 

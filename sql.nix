@@ -35,10 +35,10 @@ in
               [ ];
         in
         [
-          "${pkgs.sqls}"
+          (lib.getExe pkgs.sqls)
         ]
         ++ configArgument cfg.configFile;
     };
-    plugins.conform-nvim.settings.formatters_by_ft.sql = [ pkgs.sqlfluff ];
+    plugins.conform-nvim.settings.formatters_by_ft.sql = [ "sqlfluff" ];
   };
 }

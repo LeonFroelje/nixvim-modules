@@ -80,7 +80,7 @@ in
                 content = ''
                   Please proofread and correct the following Typst selection:
 
-                  %{selection}
+                  #{selection}
                 '';
               }
             ];

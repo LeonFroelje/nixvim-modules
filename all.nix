@@ -14,6 +14,7 @@
     ./latex.nix
     ./typst.nix
     ./javascript.nix
+    ./svelte.nix
     ./bash.nix
     ./sql.nix
     ./ltex.nix
@@ -29,6 +30,7 @@
     tofuConfig.enable = true;
     bashConfig.enable = true;
     javascriptConfig.enable = true;
+    svelteConfig.enable = true;
 
     # Enable document formats with a default language
     latexConfig = {
@@ -40,7 +42,8 @@
     ltexConfig = {
       enable = true;
       language = "de-DE";
-      languagetoolServer = "http://localhost:8081";
+      # Keep LanguageTool separate from llama-swap's default port 8081.
+      languagetoolServer = "http://localhost:8082";
     };
     sqlConfig.enable = true;
     codecompanionConfig = {

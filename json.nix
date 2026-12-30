@@ -26,7 +26,7 @@ in
           };
         };
       };
-      conform-nvim.settings.formatters_by_ft.json = [ "jsonls" ];
+      conform-nvim.settings.formatters_by_ft.json = [ "jq" ];
     };
   };
 }
